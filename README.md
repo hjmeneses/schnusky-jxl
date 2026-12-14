@@ -30,7 +30,7 @@ Para ver el HDR como HDR: **Configuración → Avanzado → Video → Formato de
 
 ### Instalación
 
-Descarga el paquete de tu sistema desde **Releases**.
+Descarga el paquete de tu sistema desde [**Releases**](https://github.com/hjmeneses/schnusky-jxl/releases/latest).
 
 ### Licencias
 
@@ -71,7 +71,7 @@ To see HDR as HDR: **Settings → Advanced → Video → Color Format** P010 or 
 
 ### Installation
 
-Download the package for your system from **Releases**.
+Download the package for your system from [**Releases**](https://github.com/hjmeneses/schnusky-jxl/releases/latest).
 
 ### Licenses
 
