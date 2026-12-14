@@ -10,6 +10,8 @@
 
 Fuente de imagen **JPEG XL** (`.jxl`) para OBS Studio, con **HDR** desde el principio. La fuente de imagen de OBS no abre `.jxl`: su FFmpeg no trae decodificador de JPEG XL.
 
+![Tres fuentes JPEG XL en un canvas SDR de OBS: una carta HDR PQ (rampa de 0 a 1000 nits, barras de color Rec.2020 y parches de 100 a 4000 nits) bajada con el tonemap de OBS, una foto de una calle y un círculo con degradado de transparencia encima](images/scene-sdr.png)
+
 - **HDR PQ y HLG**: se muestran como HDR en un canvas HDR, con el mismo manejo que OBS da a los `.jxr` HDR (scRGB, 1.0 = 80 nits). En un canvas SDR, OBS los baja con su tonemap según el *nivel de blanco SDR* de **Configuración → Avanzado**.
 - **Gama amplia**: Display P3, Rec.2020 y perfiles ICC se convierten con el gestor de color de libjxl. En un canvas HDR se conservan los colores fuera de sRGB.
 - **8, 16 y 32 bits**, con o sin **transparencia**: el alfa se premultiplica en lineal, sin bordes oscuros.
@@ -21,6 +23,8 @@ Fuente de imagen **JPEG XL** (`.jxl`) para OBS Studio, con **HDR** desde el prin
 ### Uso
 
 **Fuentes → + → Imagen JPEG XL** y elige el archivo. Las propiedades muestran el tamaño, los bits, si es SDR o HDR (PQ/HLG) y el pico en nits.
+
+<img src="images/properties.png" alt="Propiedades de la fuente con la carta HDR: archivo, casilla para descargar la imagen cuando no se muestra y la línea 1920 × 1080 · 16 bits · HDR PQ · pico 5968 nits" width="560">
 
 Para ver el HDR como HDR: **Configuración → Avanzado → Video → Formato de color** P010 o P216 y **Espacio de color** Rec. 2100 (PQ o HLG). Con el canvas en sRGB / Rec. 709 la imagen se ve con tonemap.
 
@@ -47,6 +51,8 @@ Escrito con ayuda de Claude (Anthropic).
 
 A **JPEG XL** (`.jxl`) image source for OBS Studio, with **HDR** from day one. OBS's own image source can't open `.jxl`: its FFmpeg has no JPEG XL decoder.
 
+![Three JPEG XL sources on an SDR OBS canvas: an HDR PQ chart (0 to 1000 nit ramp, Rec.2020 color bars and patches from 100 to 4000 nits) tone-mapped by OBS, a street photo, and a circle with a transparency gradient on top](images/scene-sdr.png)
+
 - **HDR PQ and HLG**: shown as HDR on an HDR canvas, handled the same way OBS handles HDR `.jxr` files (scRGB, 1.0 = 80 nits). On an SDR canvas, OBS tone-maps them using the *SDR white level* in **Settings → Advanced**.
 - **Wide gamut**: Display P3, Rec.2020 and ICC profiles are converted with libjxl's color management. Colors outside sRGB survive on an HDR canvas.
 - **8, 16 and 32 bits**, with or without **transparency**: alpha is premultiplied in linear light, so there are no dark fringes.
@@ -58,6 +64,8 @@ A **JPEG XL** (`.jxl`) image source for OBS Studio, with **HDR** from day one. O
 ### Usage
 
 **Sources → + → JPEG XL Image** and pick the file. The properties show the size, bit depth, SDR or HDR (PQ/HLG) and the peak in nits.
+
+<img src="images/properties.png" alt="The source properties with the HDR chart: the file, the unload-when-hidden checkbox and the line 1920 × 1080 · 16 bits · HDR PQ · peak 5968 nits (the dialog is in Spanish)" width="560">
 
 To see HDR as HDR: **Settings → Advanced → Video → Color Format** P010 or P216 and **Color Space** Rec. 2100 (PQ or HLG). With an sRGB / Rec. 709 canvas the image is tone-mapped.
 

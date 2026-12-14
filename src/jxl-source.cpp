@@ -57,6 +57,8 @@ const char *T(const char *key)
 	return obs_module_text(key);
 }
 
+/* Firma del archivo para detectar cambios: fecha y tamaño. Solo la fecha no basta: una copia
+ * que conserva la fecha del original (Explorador, Copy-Item) no se notaría. -1 = no existe. */
 int64_t file_mtime(const std::string &path)
 {
 	if (path.empty())
@@ -64,7 +66,7 @@ int64_t file_mtime(const std::string &path)
 	struct stat st;
 	if (os_stat(path.c_str(), &st) != 0)
 		return -1;
-	return (int64_t)st.st_mtime;
+	return ((int64_t)st.st_mtime * 1000003) ^ (int64_t)st.st_size;
 }
 
 struct decode_result {
@@ -273,8 +275,11 @@ struct jxl_source {
 			free_texture();
 			cx = cy = 0;
 			if (!r.error.empty()) {
-				std::lock_guard<std::mutex> l(m);
-				info = std::string(T("Info.Error")) + " " + r.error;
+				{
+					std::lock_guard<std::mutex> l(m);
+					info = std::string(T("Info.Error")) + " " + r.error;
+				}
+				obs_source_update_properties(source); /* refresca el diálogo si está abierto */
 			}
 			return;
 		}
@@ -298,8 +303,11 @@ struct jxl_source {
 
 		std::string text = make_info(r.img, tex != nullptr);
 		sjxl_image_free(&r.img);
-		std::lock_guard<std::mutex> l(m);
-		info = text;
+		{
+			std::lock_guard<std::mutex> l(m);
+			info = text;
+		}
+		obs_source_update_properties(source);
 	}
 
 	static std::string make_info(const sjxl_image &img, bool uploaded)
