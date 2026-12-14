@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "why": "OBS 33 quitó gs_image_file_t: usar gs_image_file_ex_* o gs_create_texture_file_data2",
+      "pattern": "\\bgs_image_file_(t|init|free|init_texture)\\b",
+      "paths": [
+        "src"
+      ],
+      "why_en": "OBS 33 removed gs_image_file_t: use gs_image_file_ex_* or gs_create_texture_file_data2"
+    }
+  ],
+  "smoke": [
+    "input:schnusky_jxl_source"
+  ]
+}
