@@ -94,6 +94,39 @@ function(_jxl_add)
 endfunction()
 _jxl_add()
 
+# En Xcode, la plantilla pone las advertencias como atributos del proyecto
+# (CMAKE_XCODE_ATTRIBUTE_*, incluido GCC_TREAT_WARNINGS_AS_ERRORS), que no dependen de las
+# opciones del directorio: libjxl fallaba con -Werror,-Wshorten-64-to-32. Se apagan en cada
+# target de libjxl, highway y brotli.
+function(_jxl_collect_targets dir out)
+  get_directory_property(_t DIRECTORY "${dir}" BUILDSYSTEM_TARGETS)
+  get_directory_property(_subs DIRECTORY "${dir}" SUBDIRECTORIES)
+  foreach(_s IN LISTS _subs)
+    _jxl_collect_targets("${_s}" _more)
+    list(APPEND _t ${_more})
+  endforeach()
+  set(${out} ${_t} PARENT_SCOPE)
+endfunction()
+
+_jxl_collect_targets("${libjxl_SOURCE_DIR}" _jxl_targets)
+foreach(_tgt IN LISTS _jxl_targets)
+  get_target_property(_type ${_tgt} TYPE)
+  if(_type STREQUAL "INTERFACE_LIBRARY" OR _type STREQUAL "UTILITY")
+    continue()
+  endif()
+  set_target_properties(
+    ${_tgt}
+    PROPERTIES
+      COMPILE_WARNING_AS_ERROR OFF
+      XCODE_ATTRIBUTE_GCC_TREAT_WARNINGS_AS_ERRORS NO
+      XCODE_ATTRIBUTE_GCC_WARN_64_TO_32_BIT_CONVERSION NO
+      XCODE_ATTRIBUTE_CLANG_WARN_COMMA NO
+      XCODE_ATTRIBUTE_GCC_WARN_SIGN_COMPARE NO
+      XCODE_ATTRIBUTE_GCC_WARN_UNUSED_PARAMETER NO
+      XCODE_ATTRIBUTE_WARNING_CFLAGS ""
+  )
+endforeach()
+
 # jxl_dec-internal: decodificador + gestor de color, estático, con hwy y brotlidec enlazados.
 # jxl_threads: el ejecutor en paralelo de libjxl (hilos propios, sin dependencias).
 add_library(jxl_plugin_dec INTERFACE)

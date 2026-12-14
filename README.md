@@ -18,7 +18,7 @@ Fuente de imagen **JPEG XL** (`.jxl`) para OBS Studio, con **HDR** desde el prin
 - La imagen se decodifica en segundo plano, así que OBS no se traba con fotos grandes, y se **recarga sola** si el archivo cambia.
 - Las imágenes animadas se muestran fijas, con el primer cuadro.
 
-**Estado:** versión 0.1.0, compilada para OBS 33 y probada en Windows. Los paquetes de macOS y Ubuntu salen del mismo código, sin pruebas en esas plataformas.
+**Estado:** versión 0.1.1, compilada para OBS 33 y probada en Windows. Los paquetes de macOS y Ubuntu salen del mismo código, sin pruebas en esas plataformas.
 
 ### Uso
 
@@ -59,7 +59,7 @@ A **JPEG XL** (`.jxl`) image source for OBS Studio, with **HDR** from day one. O
 - Images decode in the background, so large photos don't stall OBS, and they **reload** when the file changes.
 - Animated images are shown still, using the first frame.
 
-**Status:** version 0.1.0, built for OBS 33 and tested on Windows. The macOS and Ubuntu packages come from the same code and haven't been tested on those platforms.
+**Status:** version 0.1.1, built for OBS 33 and tested on Windows. The macOS and Ubuntu packages come from the same code and haven't been tested on those platforms.
 
 ### Usage
 
