@@ -127,9 +127,27 @@ foreach(_tgt IN LISTS _jxl_targets)
   )
 endforeach()
 
-# jxl_dec-internal: decodificador + gestor de color, estático, con hwy y brotlidec enlazados.
-# jxl_threads: el ejecutor en paralelo de libjxl (hilos propios, sin dependencias).
-add_library(jxl_plugin_dec INTERFACE)
-target_link_libraries(jxl_plugin_dec INTERFACE jxl_dec-internal jxl_cms jxl_threads)
-target_compile_definitions(jxl_plugin_dec INTERFACE JXL_STATIC_DEFINE JXL_CMS_STATIC_DEFINE JXL_THREADS_STATIC_DEFINE)
+# JXL::dec: el decodificador de libjxl (estático) con el gestor de color (jxl_cms), el ejecutor
+# en paralelo (jxl_threads) y las dependencias internas (highway, brotli para las cajas).
+#
+# No se usa jxl_dec-internal de libjxl: es una biblioteca hecha solo de objetos de otro target
+# ($<TARGET_OBJECTS:jxl_dec-obj>), y Xcode no genera esas bibliotecas ("ld: library
+# 'jxl_dec-internal' not found"). Esta es la misma, con un archivo fuente propio.
+find_package(Threads REQUIRED)
+set(_jxl_stub "${CMAKE_CURRENT_BINARY_DIR}/jxl_plugin_dec_stub.c")
+file(WRITE "${_jxl_stub}" "/* Xcode necesita al menos una fuente propia en la biblioteca */\nint sjxl_dec_stub;\n")
+add_library(jxl_plugin_dec STATIC "${_jxl_stub}" $<TARGET_OBJECTS:jxl_dec-obj>)
+target_link_libraries(
+  jxl_plugin_dec
+  PUBLIC jxl_base jxl_cms jxl_threads hwy brotlidec brotlicommon Threads::Threads
+)
+target_compile_definitions(jxl_plugin_dec PUBLIC JXL_STATIC_DEFINE JXL_CMS_STATIC_DEFINE JXL_THREADS_STATIC_DEFINE)
+set_target_properties(
+  jxl_plugin_dec
+  PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    FOLDER deps/libjxl
+    COMPILE_WARNING_AS_ERROR OFF
+    XCODE_ATTRIBUTE_GCC_TREAT_WARNINGS_AS_ERRORS NO
+)
 add_library(JXL::dec ALIAS jxl_plugin_dec)
