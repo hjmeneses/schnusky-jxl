@@ -1,0 +1,16 @@
+{
+  "display_name": "Schnusky JXL",
+  "id": "com.github.hjmeneses.schnusky-jxl",
+  "version": "@PLUGIN_VERSION@",
+  "authors": ["hjmeneses"],
+  "name": "schnusky-jxl",
+  "description": "Native OBS Studio image source for JPEG XL (.jxl) with HDR (PQ/HLG), wide gamut and alpha, powered by libjxl",
+  "os_arch": "windows-x64, macos, ubuntu-x86_64",
+  "urls": {
+    "repository": "https://github.com/hjmeneses/schnusky-jxl",
+    "website": "https://github.com/hjmeneses/schnusky-jxl",
+    "support": "https://github.com/hjmeneses/schnusky-jxl/issues"
+  },
+  "has_banner": false,
+  "has_icon": false
+}
